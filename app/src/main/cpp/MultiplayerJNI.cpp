@@ -23,6 +23,13 @@ bool Text(JNIEnv* env, jbyteArray input, jsize maximum, std::string& output)
     env->GetByteArrayRegion(input, 0, size, reinterpret_cast<jbyte*>(output.data()));
     return !env->ExceptionCheck() && output.find('\0') == std::string::npos;
 }
+
+std::array<uint8_t, 6> DesktopMac(JNIEnv* env, jbyteArray mac)
+{
+    std::array<uint8_t, 6> identity{};
+    env->GetByteArrayRegion(mac, 0, identity.size(), reinterpret_cast<jbyte*>(identity.data()));
+    return identity;
+}
 }
 
 extern "C" {
@@ -35,6 +42,8 @@ Java_me_magnum_melonds_multiplayer_MultiplayerNative_start(JNIEnv* env, jobject,
         std::string player, host;
         if (!Text(env, name, 31, player) || !Text(env, address, 253, host)
             || !mac || env->GetArrayLength(mac) != 6) return -1;
+        if (mode >= 4 && mode <= 6)
+            return MelonDSAndroid::Multiplayer::Start(mode, player.c_str(), host.c_str(), DesktopMac(env, mac).data(), maximum);
         if ((mode != 1 && mode != 2) || interfaceIndex <= 0 || !localAddress || env->GetArrayLength(localAddress) != 4) return -1;
         uint32_t bindAddress = 0;
         env->GetByteArrayRegion(localAddress, 0, sizeof(bindAddress), reinterpret_cast<jbyte*>(&bindAddress));

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_lan_title">Local network</string>
+    <string name="mp_lan_intro">Same Wi-Fi or router, 2.4 GHz or 5 GHz. Works with melonDS on PC and with other phones running this app.</string>
+    <string name="mp_lan_create">Create game</string>
+    <string name="mp_lan_create_sub">Others join you</string>
+    <string name="mp_lan_address">Host address</string>
+    <string name="mp_lan_connect">Connect</string>
+    <string name="mp_lan_found">Games on this network</string>
+    <string name="mp_lan_empty">No games found yet. Open the game on the other device, or type its address.</string>
+    <string name="mp_lan_direct">Wi-Fi Direct rooms</string>
+    <string name="mp_lan_direct_sub">Official WatermelonDS, no router</string>
+    <string name="mp_lan_hosting">Game open. On the PC choose System \u2192 Multiplayer \u2192 Join LAN game.</string>
+    <string name="mp_lan_joined">Connected</string>
+    <string name="mp_lan_yours">Your address: %1$s</string>
+    <string name="mp_lan_nonet">No local network. Connect to Wi-Fi first.</string>
+    <string name="mp_lan_players">Players</string>
+    <string name="mp_lan_choose">Open your game</string>
+    <string name="mp_lan_norom">Add a ROM folder to the library first.</string>
+    <string name="mp_lan_failed">Could not connect. Check that both devices are on the same network, that the address is right, and that the PC firewall allows UDP ports 7063 and 7064.</string>
+    <string name="mp_lan_hostfail">Could not open the game. Check the Wi-Fi connection.</string>
+    <string name="mp_lan_lost">Connection lost</string>
+    <string name="mp_lan_tip">Join before entering the wireless menu of the game, and do not pause.</string>
+    <string name="mp_lan_connecting">Connecting\u2026</string>
+    <string name="mp_lan_leave_body">You can join again while the game is open on the host.</string>
+</resources>

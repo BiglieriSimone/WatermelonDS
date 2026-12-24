@@ -87,7 +87,7 @@ import me.magnum.melonds.ui.theme.watermelon
 
 private const val PENDING_JOIN_MS = 15_000L
 
-enum class MultiplayerPage { PERMISSION, HUB, CREATE, EDIT, LOBBY, JOIN, CONNECTING, DIRECT_FAIL, PROFILE }
+enum class MultiplayerPage { LAN, PERMISSION, HUB, CREATE, EDIT, LOBBY, JOIN, CONNECTING, DIRECT_FAIL, PROFILE }
 
 class MultiplayerActions(
     val exit: () -> Unit,
@@ -108,9 +108,10 @@ fun MultiplayerScreen(viewModel: MultiplayerViewModel, pad: SharedFlow<Int>, act
     val initial = remember {
         val mode = status.optInt("mode")
         when {
-            room != null || MultiplayerSession.active || mode == 1 || mode == 2 -> MultiplayerPage.LOBBY
-            pendingJoin == null && viewModel.directSupported && !viewModel.directPermitted() && !actions.permissionPrompted() -> MultiplayerPage.PERMISSION
-            else -> MultiplayerPage.HUB
+            mode == MultiplayerSession.MODE_LAN_HOST || mode == MultiplayerSession.MODE_LAN_CLIENT -> MultiplayerPage.LAN
+            room != null || MultiplayerDirectNetwork.current != null || mode == 1 || mode == 2 -> MultiplayerPage.LOBBY
+            pendingJoin != null -> MultiplayerPage.HUB
+            else -> MultiplayerPage.LAN
         }
     }
     var page by rememberSaveable { mutableStateOf(initial) }
@@ -182,6 +183,15 @@ fun MultiplayerScreen(viewModel: MultiplayerViewModel, pad: SharedFlow<Int>, act
             LocalMultiplayerCompact provides (maxWidth < 600.dp),
         ) {
         when (page) {
+            MultiplayerPage.LAN -> MultiplayerLan(
+                viewModel = viewModel,
+                actions = actions,
+                onDirect = {
+                    go(if (viewModel.directSupported && !viewModel.directPermitted() && !actions.permissionPrompted())
+                        MultiplayerPage.PERMISSION else MultiplayerPage.HUB)
+                },
+                onProfile = { go(MultiplayerPage.PROFILE) },
+            )
             MultiplayerPage.PERMISSION -> MultiplayerPermission(
                 onContinue = {
                     actions.markPermissionPrompted()
@@ -191,7 +201,7 @@ fun MultiplayerScreen(viewModel: MultiplayerViewModel, pad: SharedFlow<Int>, act
                     actions.markPermissionPrompted()
                     go(MultiplayerPage.HUB)
                 },
-                onBack = actions.exit,
+                onBack = { page = MultiplayerPage.LAN },
             )
             MultiplayerPage.HUB -> MultiplayerHub(
                 viewModel = viewModel,
@@ -200,7 +210,7 @@ fun MultiplayerScreen(viewModel: MultiplayerViewModel, pad: SharedFlow<Int>, act
                 onCode = { go(MultiplayerPage.JOIN) },
                 onProfile = { go(MultiplayerPage.PROFILE) },
                 onJoin = { join(it, MultiplayerPage.HUB) },
-                onBack = actions.exit,
+                onBack = { page = MultiplayerPage.LAN },
             )
             MultiplayerPage.CREATE, MultiplayerPage.EDIT -> MultiplayerCreate(
                 viewModel = viewModel,

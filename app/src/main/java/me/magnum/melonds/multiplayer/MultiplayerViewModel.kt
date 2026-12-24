@@ -117,7 +117,7 @@ class MultiplayerViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val covers: StateFlow<Map<String, String>> = mutableCovers.asStateFlow()
-    val page = MutableStateFlow(MultiplayerPage.HUB)
+    val page = MutableStateFlow(MultiplayerPage.LAN)
     val focus = MutableStateFlow<MultiplayerFocus?>(null)
 
     fun requestCover(rom: Rom) {

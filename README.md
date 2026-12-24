@@ -1,4 +1,8 @@
-# WatermelonDS
+# WatermelonDS LAN
+
+> **Unofficial fork** of [SapphireRhodonite/WatermelonDS](https://github.com/SapphireRhodonite/WatermelonDS), modified in December 2026. It adds local network multiplayer that is compatible with **desktop melonDS** (LAN mode, UDP ports 7063 and 7064) and works on any Wi-Fi network, 2.4 GHz or 5 GHz, without Wi-Fi Direct. Download it from [this fork's releases](https://github.com/BiglieriSimone/WatermelonDS/releases/latest). The links below refer to the original project.
+>
+> Every push to `Develop` builds the APK. Raise `versionName` and `versionCode` in `buildSrc/src/main/kotlin/AppConfig.kt` to publish a new release.
 
 <p align="center">
   <img src=".github/images/readme/readme-header.png" width="900" alt="WatermelonDS — Nintendo DS and DSi on Android" />

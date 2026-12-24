@@ -13,6 +13,10 @@ import org.json.JSONObject
 import java.security.SecureRandom
 
 object MultiplayerSession {
+    const val MODE_LAN_HOST = 4
+    const val MODE_LAN_CLIENT = 5
+    const val MODE_LAN_DISCOVERY = 6
+
     private val operations = Mutex()
 
     val active: Boolean get() = MultiplayerNative.active()
@@ -64,6 +68,40 @@ object MultiplayerSession {
                 throw error
             }
         }
+    }
+
+    /**
+     * Sessions compatible with desktop melonDS. These use ordinary sockets on whatever network the device is
+     * connected to (2.4 GHz or 5 GHz Wi-Fi, hotspot, Ethernet) and never touch Wi-Fi Direct.
+     */
+    suspend fun startLan(context: Context, name: String, host: String? = null, maximum: Int = 16): Int = withContext(Dispatchers.IO) {
+        operations.withLock {
+            val player = lanName(name).toByteArray(Charsets.UTF_8)
+            val stopped = MultiplayerNative.stop()
+            if (stopped != 0) return@withLock stopped
+            MultiplayerDirectNetwork.stop()
+            MultiplayerNative.start(if (host == null) MODE_LAN_HOST else MODE_LAN_CLIENT, player,
+                host.orEmpty().toByteArray(Charsets.UTF_8), mac(context.applicationContext), maximum, byteArrayOf(), 0)
+        }
+    }
+
+    suspend fun startLanDiscovery(context: Context): Int = withContext(Dispatchers.IO) {
+        operations.withLock {
+            if (active || MultiplayerDirectNetwork.current != null) return@withLock -2
+            MultiplayerNative.start(MODE_LAN_DISCOVERY, byteArrayOf(), byteArrayOf(), mac(context.applicationContext), 16, byteArrayOf(), 0)
+        }
+    }
+
+    suspend fun stopLanDiscovery() = withContext(Dispatchers.IO) {
+        operations.withLock {
+            if (status().optInt("mode") == MODE_LAN_DISCOVERY) MultiplayerNative.stop()
+        }
+    }
+
+    private fun lanName(name: String): String {
+        var result = name.trim().ifEmpty { "Player" }
+        while (result.toByteArray(Charsets.UTF_8).size > 31) result = result.dropLast(1)
+        return result
     }
 
     suspend fun stop(): Int = withContext(Dispatchers.IO) {

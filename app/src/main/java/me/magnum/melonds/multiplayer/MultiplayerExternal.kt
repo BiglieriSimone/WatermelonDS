@@ -78,6 +78,8 @@ fun MultiplayerExternalInfo(viewModel: MultiplayerViewModel) {
         when (page) {
             MultiplayerPage.PERMISSION -> ExternalCrumbInfo(Icons.Filled.Wifi, stringResource(R.string.mp_perm_title),
                 stringResource(R.string.mp_perm_without), title)
+            MultiplayerPage.LAN -> ExternalCrumbInfo(Icons.Filled.Wifi, stringResource(R.string.mp_lan_title),
+                stringResource(R.string.mp_lan_intro), title)
             MultiplayerPage.HUB -> {
                 val nearby by viewModel.nearby.collectAsState()
                 val room = (focus as? MultiplayerFocus.Room)?.let { focused -> nearby.firstOrNull { it.key == focused.room.key } }

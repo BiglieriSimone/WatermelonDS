@@ -297,8 +297,12 @@ struct ReceiveContext {
 
 int Start(int mode, const char* name, const char* host, const uint8_t mac[6], int maximum, uint32_t bindAddress, unsigned interfaceIndex)
 {
-    if (mode < 1 || mode > 3 || !name || !host || !mac || maximum < 2 || maximum > 16
+    if (mode < 1 || mode > 6 || !name || !host || !mac || maximum < 2 || maximum > 16
         || std::strlen(name) > 31 || std::strlen(host) > 253 || (mac[0] & 1)) return -1;
+    // modes 4 to 6 are host, client and discovery for desktop melonDS sessions on the local network.
+    // these exchange raw DS wifi frames, so wireless has to be emulated at a low level
+    const bool desktop = mode > 3;
+    const int role = desktop ? mode - 3 : mode;
     auto& value = session();
     std::lock_guard<std::mutex> lifecycle(value.lifecycle);
     if (value.game) return -2;
@@ -306,7 +310,7 @@ int Start(int mode, const char* name, const char* host, const uint8_t mac[6], in
     std::lock_guard<std::mutex> lock(value.mutex);
 #ifdef __ANDROID__
     char hleProperty[PROP_VALUE_MAX]{};
-    if (mode != 3 && __system_property_get("debug.melonds.wm_hle", hleProperty) > 0
+    if (!desktop && mode != 3 && __system_property_get("debug.melonds.wm_hle", hleProperty) > 0
         && std::strcmp(hleProperty, "0") == 0)
     {
         value.error = "Wireless support is disabled for this multiplayer room.";
@@ -315,8 +319,9 @@ int Start(int mode, const char* name, const char* host, const uint8_t mac[6], in
     }
 #endif
     value.lan = std::make_shared<melonDS::LAN>();
-    const bool success = mode == 1 ? value.lan->StartHost(name, maximum, true, bindAddress, interfaceIndex)
-        : mode == 2 ? value.lan->StartClient(name, host, true, bindAddress, interfaceIndex) : value.lan->StartDiscovery();
+    const bool success = role == 1 ? value.lan->StartHost(name, maximum, !desktop, bindAddress, interfaceIndex, desktop)
+        : role == 2 ? value.lan->StartClient(name, host, !desktop, bindAddress, interfaceIndex, desktop)
+        : value.lan->StartDiscovery(desktop);
     if (!success) {
         value.lan.reset();
         value.error = "Could not open the multiplayer session. Check the address and local network.";
@@ -334,7 +339,7 @@ int Start(int mode, const char* name, const char* host, const uint8_t mac[6], in
     value.sent = value.received = value.replies = 0;
     value.mode = mode;
     value.stopping = false;
-    value.enabled = mode != 3;
+    value.enabled = role != 3;
     value.update();
     value.worker = std::thread([&value] { value.run(); });
     return 0;

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_lan_title">Rete locale</string>
+    <string name="mp_lan_intro">Stesso Wi-Fi o router, a 2,4 GHz o 5 GHz. Funziona con melonDS su PC e con altri telefoni che usano questa app.</string>
+    <string name="mp_lan_create">Crea partita</string>
+    <string name="mp_lan_create_sub">Gli altri entrano da te</string>
+    <string name="mp_lan_address">Indirizzo di chi ospita</string>
+    <string name="mp_lan_connect">Collegati</string>
+    <string name="mp_lan_found">Partite su questa rete</string>
+    <string name="mp_lan_empty">Nessuna partita trovata. Apri la partita sull\'altro dispositivo oppure scrivi il suo indirizzo.</string>
+    <string name="mp_lan_direct">Stanze Wi-Fi Direct</string>
+    <string name="mp_lan_direct_sub">WatermelonDS ufficiale, senza router</string>
+    <string name="mp_lan_hosting">Partita aperta. Sul PC scegli System \u2192 Multiplayer \u2192 Join LAN game.</string>
+    <string name="mp_lan_joined">Collegato</string>
+    <string name="mp_lan_yours">Il tuo indirizzo: %1$s</string>
+    <string name="mp_lan_nonet">Nessuna rete locale. Collegati prima al Wi-Fi.</string>
+    <string name="mp_lan_players">Giocatori</string>
+    <string name="mp_lan_choose">Apri il tuo gioco</string>
+    <string name="mp_lan_norom">Aggiungi prima una cartella ROM alla libreria.</string>
+    <string name="mp_lan_failed">Connessione non riuscita. Controlla che i due dispositivi siano sulla stessa rete, che l\'indirizzo sia giusto e che il firewall del PC consenta le porte UDP 7063 e 7064.</string>
+    <string name="mp_lan_hostfail">Impossibile aprire la partita. Controlla la connessione Wi-Fi.</string>
+    <string name="mp_lan_lost">Connessione persa</string>
+    <string name="mp_lan_tip">Collegati prima di entrare nel menu wireless del gioco e non mettere in pausa.</string>
+    <string name="mp_lan_connecting">Collegamento\u2026</string>
+    <string name="mp_lan_leave_body">Potrai rientrare finché la partita resta aperta su chi ospita.</string>
+</resources>

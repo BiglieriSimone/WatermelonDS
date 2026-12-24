@@ -583,10 +583,13 @@ open class EmulatorActivity : AppCompatActivity() {
     )
 
     private fun acquireMultiplayerWifiLock(): WifiManager.WifiLock? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || !MultiplayerSession.active) return null
+        if (!MultiplayerSession.active) return null
+        @Suppress("DEPRECATION")
+        val lockMode = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) WifiManager.WIFI_MODE_FULL_HIGH_PERF
+            else WifiManager.WIFI_MODE_FULL_LOW_LATENCY
         return try {
             applicationContext.getSystemService<WifiManager>()
-                ?.createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "watermelon-multiplayer")
+                ?.createWifiLock(lockMode, "watermelon-multiplayer")
                 ?.apply {
                     setReferenceCounted(false)
                     acquire()
